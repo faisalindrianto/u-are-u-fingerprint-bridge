@@ -77,19 +77,20 @@ You should see:
 
 ---
 
-## Step 5 — Auto-start on Login (Optional)
+## Step 5 — Auto-start on Login
 
-So dosen doesn't have to manually run it every time:
+So dosen never has to open the bridge by hand. Copy `install-autostart.ps1` into the bridge folder, then in an **Administrator** PowerShell, while logged in as the dosen's Windows account:
 
 ```powershell
-schtasks /create /tn "FingerprintBridge" /tr "C:\path\to\FingerprintBridge.exe" /sc onlogon /rl highest /f
+cd C:\path\to\bridge
+powershell -ExecutionPolicy Bypass -File .\install-autostart.ps1
 ```
 
-Replace `C:\path\to\` with the actual folder. Run this command once as Administrator. From then on, the bridge starts automatically on every login with no UAC prompt.
+The bridge starts right away and at every login, with admin rights and no UAC prompt. It keeps running past 3 days (the old `schtasks /create` command stopped it after 72 hours) and restarts within a minute if it crashes.
 
 To remove it:
 ```powershell
-schtasks /delete /tn "FingerprintBridge" /f
+powershell -ExecutionPolicy Bypass -File .\install-autostart.ps1 -Uninstall
 ```
 
 ---
